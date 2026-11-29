@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# motore/metaphlan_fette.sh - MetaPhlAn 4.2.4 + vJan25 "a fette" per i PC da 16 GB (D012, D016, D026, D028).
+# motore/metaphlan_fette.sh - MetaPhlAn 4.3 + vJan25 "a fette" per i PC da 16 GB (D012, D016, D026, D028).
 # Read -> Bowtie2 su ognuna delle 6 fette -> arbitro (MAPQ ricalcolato come con l'indice intero) -> MetaPhlAn da mapout.
 # Stessi comandi validati in S1-bis, S2.2 e S2.3-bis (picco ~8,5 GB). Percorsi da $PMN_HOME/installazione.env.
 # Uso: metaphlan_fette.sh <campione> <R1.fastq.gz> <R2.fastq.gz o ""> <cartella di uscita> [processori]

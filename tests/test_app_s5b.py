@@ -348,7 +348,7 @@ def test_verifica_verde(qtbot, f):
     m = f.pagine["motore"]
     assert "15,6 GB di memoria, 8 processori, 643 GB liberi" in m.stato.text()
     assert "Kraken, database completo" in scritte(m) and "118,6 GB" in scritte(m)
-    assert "MetaPhlAn 4.2.4, Kraken 2.17.2, Bracken 3.1" in m.stato.text()
+    assert "MetaPhlAn 4.3, Kraken 2.17.2, Bracken 3.1" in m.stato.text()
     premi(f)
     qtbot.waitUntil(lambda: respiri == [True, False], timeout=30000)
     assert "VERDE: il motore funziona." in scritte(m) and "✓ MD5 dei database" in scritte(m)

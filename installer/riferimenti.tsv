@@ -1,5 +1,5 @@
 chiave	valore	fonte
-pmn_metaphlan/metaphlan	4.2.4	D001, file di blocco
+pmn_metaphlan/metaphlan	4.3	file di blocco (dal 29/11/2026; prima 4.2.4, D001: stesso profilo al byte con vJan25)
 pmn_metaphlan/bowtie2	2.5.5	file di blocco (Bowtie2 delle fette)
 pmn_kraken/kraken2	2.17.2	file di blocco
 pmn_kraken/bracken	3.1	file di blocco

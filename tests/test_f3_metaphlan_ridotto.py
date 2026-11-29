@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""F3, N1 (di serie dal 5/11): MetaPhlAn 4.2.4 VERO con il database intero e con quello ridotto ai clade del
+"""F3, N1 (di serie dal 5/11): MetaPhlAn VERO (4.3 dal 29/11/2026, prima 4.2.4) con il database intero e con quello ridotto ai clade del
 campione (motore/metaphlan_ridotto.py) deve scrivere lo stesso profilo, byte per byte. Database sintetico piccolo con i
 casi delicati: marcatori di una specie con "ext" verso una specie presente (filtro dei marcatori esterni), una specie
 esterna senza read, un marcatore il cui clade non segue la regola del nome, un marcatore che il database non ha, un
@@ -20,7 +20,7 @@ INDICE = "mpa_vJan25_CHOCOPhlAnSGB_202503"
 CANDIDATI = [os.environ.get("PMN_MPA_PY", ""), str(Path.home() / "miniforge3/envs/pmn_metaphlan/bin/python"),
              "/home/pmn/.pmn/mamba/envs/pmn_metaphlan/bin/python"]
 MPA_PY = next((p for p in CANDIDATI if p and os.path.isfile(p)), None)
-pytestmark = pytest.mark.skipif(MPA_PY is None, reason="serve l'ambiente pmn_metaphlan con MetaPhlAn 4.2.4")
+pytestmark = pytest.mark.skipif(MPA_PY is None, reason="serve l'ambiente pmn_metaphlan con MetaPhlAn")
 
 GENERI = [("g__Latilactobacillus", "s__Latilactobacillus_sakei", "2767893", "1599"),
           ("g__Staphylococcus", "s__Staphylococcus_xylosus", "1279", "1288"),

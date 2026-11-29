@@ -79,7 +79,7 @@ paths:
 profiling:
   tool: both                 # metaphlan | kraken | both
   metaphlan_db: ""           # directory; empty + auto_install_db:true -> installed automatically
-  metaphlan_index: mpa_vJan25_CHOCOPhlAnSGB_202503   # PINNED DB version (MetaPhlAn 4.2.4). Never "latest":
+  metaphlan_index: mpa_vJan25_CHOCOPhlAnSGB_202503   # PINNED DB version (MetaPhlAn 4.3). Never "latest":
                              # a different DB gives profiles you cannot compare / versione del DB FISSATA
   kraken_db: ""              # directory; empty + auto_install_db:true -> built automatically
   auto_install_db: false     # true = download/build missing DBs automatically (LARGE: MetaPhlAn ~25GB, Kraken ~50-90GB)

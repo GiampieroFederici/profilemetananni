@@ -108,7 +108,7 @@ In this sample Kraken shows 29 taxa above the threshold (37 in total). The first
 
 ### How the analysis was done
 
-The third tab lists the host DNA removed (pig Sscrofa11.1 and human GRCh38), the pairs left (60,726), the versions (MetaPhlAn 4.2.4 with database mpa_vJan25_CHOCOPhlAnSGB_202503 in 6 parts; Kraken 2.17.2 and Bracken 3.1 with database k2_pluspf_20260626) and the Kraken settings (confidence 0.5, at least 10 reads per species, threshold 0.1 %). Section 7 of the report adds how the host is removed (Bowtie 2 very-sensitive-local, strict), the two-phase host filter (Bowtie 2 very-fast, then Bowtie 2 very-sensitive-local) and how the reads are cleaned (fastp, 4:20, at least 70 bases).
+The third tab lists the host DNA removed (pig Sscrofa11.1 and human GRCh38), the pairs left (60,726), the versions (MetaPhlAn 4.3 with database mpa_vJan25_CHOCOPhlAnSGB_202503 in 6 parts; Kraken 2.17.2 and Bracken 3.1 with database k2_pluspf_20260626) and the Kraken settings (confidence 0.5, at least 10 reads per species, threshold 0.1 %). Section 7 of the report adds how the host is removed (Bowtie 2 very-sensitive-local, strict), the two-phase host filter (Bowtie 2 very-fast, then Bowtie 2 very-sensitive-local) and how the reads are cleaned (fastp, 4:20, at least 70 bases).
 
 ![Results, how the analysis was done](guida_esempio/en/07_risultati_come.png)
 

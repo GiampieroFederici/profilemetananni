@@ -118,7 +118,7 @@ def test_r5_parametri_fonti_citazioni_virus(referto):
     assert fonti == [fonte, "come sopra", "come sopra"]
     assert all(r["Fonte"] for r in par.values())
     assert "Strumenti e database usati" in html and "Wright, Comeau &amp; Langille 2023" in html
-    assert "4.2.4" in html and "2.17.2" in html
+    assert '<td align="left">4.3</td>' in html and "2.17.2" in html     # MetaPhlAn (4.2.4 fino al 29/11/2026)
     assert "opzione sperimentale" in html                       # D017, D033
     assert "Sicurezza alimentare" not in html and "Sicurezza" not in wb.sheetnames
 

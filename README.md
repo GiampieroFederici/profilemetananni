@@ -83,6 +83,7 @@ I tuoi progetti, i tuoi risultati e i database restano dove sono, in ogni caso. 
 | **Now also for Linux (Ubuntu 24.04 and 26.04)**, with one installation command. | **Ora anche per Linux (Ubuntu 24.04 e 26.04)**, con un solo comando di installazione. |
 | **Faster: a whole analysis takes 34 % less time** than with version 1.2 (22.1 minutes instead of 33.5; the Kraken step 62 % less). | **Più veloce: un'analisi intera dura il 34 % in meno** rispetto alla versione 1.2 (22,1 minuti invece di 33,5; il passo di Kraken il 62 % in meno). |
 | **8 GB of RAM are enough** (they were 16). | **Bastano 8 GB di RAM** (erano 16). |
+| **MetaPhlAn 4.3** since 29 November 2026 (it was 4.2.4), with the same database (vJan25): on the example sample all the output files are byte-identical to those made with MetaPhlAn 4.2.4. | **MetaPhlAn 4.3** dal 29 novembre 2026 (era la 4.2.4), con lo stesso database (vJan25): sul campione d'esempio tutti i file in uscita sono identici al byte a quelli fatti con MetaPhlAn 4.2.4. |
 | **Same results**: with the four changes of version 1.3 all the output files are byte-identical to those of version 1.2. The faster host step added afterwards removes 3 more read pairs out of 2,955,015 on the test sample: same species, same percentages to the second decimal. | **Stessi risultati**: con le quattro modifiche della versione 1.3 tutti i file in uscita sono identici al byte a quelli della versione 1.2. Il passo dell'ospite più veloce, aggiunto dopo, toglie 3 coppie di read in più su 2.955.015 nel campione di prova: stesse specie, stesse percentuali fino al secondo decimale. |
 
 Measured on the same computer limited to 4 processors and 8 GB, on a whole salami sample (public run SRR4875279, 3.24 million read pairs). / Misurato sullo stesso computer limitato a 4 processori e 8 GB, su un salame intero (corsa pubblica SRR4875279, 3,24 milioni di coppie di read).
@@ -178,7 +179,7 @@ It starts from shotgun sequencing reads (`.fastq.gz` files from the sequencing l
 |---|---|
 | Read cleaning and quality control | fastp, FastQC, MultiQC |
 | Host read removal | Bowtie 2 (`--very-sensitive-local`; a read pair is removed if either read aligns, as in KneadData 0.12.5; on the first host genome a fast first screen with `--very-fast`, then the full command on the pairs it did not remove) against pig (Sscrofa11.1), cattle (ARS-UCD1.2), sheep (ARS-UI_Ramb_v2.0), grapevine (T2T-PN40024) and human (GRCh38), none, or a host you add from an NCBI assembly accession or a FASTA file |
-| Marker-gene taxonomic profiling | MetaPhlAn 4.2.4 with the `mpa_vJan25_CHOCOPhlAnSGB_202503` database |
+| Marker-gene taxonomic profiling | MetaPhlAn 4.3 with the `mpa_vJan25_CHOCOPhlAnSGB_202503` database |
 | k-mer taxonomic profiling (prototype) | Kraken 2 + Bracken with PlusPF (full) or PlusPF-8 (quick screening) |
 | Alpha diversity at equal depth | richness, Shannon, Simpson, for each method |
 | Several samples | alpha and beta diversity (Aitchison, Bray-Curtis), tests chosen from the study design, PERMANOVA always with the dispersion test; groups filled in a table in the app ([`docs/metadati.md`](docs/metadati.md)) |
@@ -189,7 +190,7 @@ MetaPhlAn and Kraken are always kept separate: their numbers are never summed or
 
 ### MetaPhlAn on an ordinary PC: the "sliced" index
 
-Standard MetaPhlAn with vJan25 needs about 33 GB of RAM. ProfileMetaNanni splits the vJan25 Bowtie 2 index into 6 taxonomic slices, aligns the reads to one slice at a time and recomputes the Bowtie 2 MAPQ on the merged result; then the unchanged MetaPhlAn 4.2.4 reads the alignment with `--input_type mapout`. On a test sample the species profile is identical to the standard one (27 species out of 27). In version 1.3 the memory peak of a whole analysis is about 5 GB (measured: 4.7 GB on the example sample, 5.0 GB on a whole salami sample), and when free memory is short the index is read from the disk instead of being loaded.
+Standard MetaPhlAn with vJan25 needs about 33 GB of RAM. ProfileMetaNanni splits the vJan25 Bowtie 2 index into 6 taxonomic slices, aligns the reads to one slice at a time and recomputes the Bowtie 2 MAPQ on the merged result; then the unchanged MetaPhlAn 4.3 reads the alignment with `--input_type mapout`. On a test sample the species profile is identical to the standard one (27 species out of 27). The database stays vJan25: the newer vJan26 database released with MetaPhlAn 4.3 is not used, so the profiles stay comparable with those made before. In version 1.3 the memory peak of a whole analysis is about 5 GB (measured: 4.7 GB on the example sample, 5.0 GB on a whole salami sample), and when free memory is short the index is read from the disk instead of being loaded.
 
 ## Screenshots
 
@@ -350,7 +351,7 @@ Parte dalle read di sequenziamento shotgun (file `.fastq.gz` del laboratorio, op
 |---|---|
 | Pulizia e controllo qualità delle read | fastp, FastQC, MultiQC |
 | Rimozione del DNA dell'ospite (host read removal) | Bowtie 2 (`--very-sensitive-local`; una coppia di read si toglie se anche una sola read si allinea, come in KneadData 0.12.5; sul primo genoma dell'ospite un primo vaglio veloce con `--very-fast`, poi il comando completo sulle coppie che il vaglio non ha tolto) su maiale (Sscrofa11.1), bovino (ARS-UCD1.2), pecora (ARS-UI_Ramb_v2.0), vite (T2T-PN40024) e uomo (GRCh38), nessuno, oppure un ospite che aggiungi tu con il codice di un assembly NCBI o un file FASTA |
-| Profilo tassonomico con geni marcatori | MetaPhlAn 4.2.4 con il database `mpa_vJan25_CHOCOPhlAnSGB_202503` |
+| Profilo tassonomico con geni marcatori | MetaPhlAn 4.3 con il database `mpa_vJan25_CHOCOPhlAnSGB_202503` |
 | Profilo tassonomico per k-mer (prototipo) | Kraken 2 + Bracken con PlusPF (completo) o PlusPF-8 (screening rapido) |
 | Diversità alfa a profondità uguale | ricchezza, Shannon, Simpson, per ciascun metodo |
 | Più campioni | diversità alfa e beta (Aitchison, Bray-Curtis), test scelti in base al disegno sperimentale, PERMANOVA sempre insieme al test della dispersione; gruppi compilati in una tabella nell'app ([`docs/metadati.md`](docs/metadati.md)) |
@@ -361,7 +362,7 @@ MetaPhlAn e Kraken restano sempre separati: i loro numeri non si sommano e non s
 
 ### MetaPhlAn su un PC normale: l'indice "a fette"
 
-MetaPhlAn standard con vJan25 chiede circa 33 GB di RAM. ProfileMetaNanni divide l'indice Bowtie 2 di vJan25 in 6 parti per tassonomia, allinea le read su una parte alla volta e ricalcola il MAPQ di Bowtie 2 sul risultato unito; poi MetaPhlAn 4.2.4, invariato, legge l'allineamento con `--input_type mapout`. Su un campione di prova il profilo di specie è identico a quello standard (27 specie su 27). Nella versione 1.3 il picco di memoria di un'analisi intera è di circa 5 GB (misurato: 4,7 GB sul campione d'esempio, 5,0 GB su un salame intero), e quando la memoria libera è poca l'indice viene letto dal disco invece di essere caricato.
+MetaPhlAn standard con vJan25 chiede circa 33 GB di RAM. ProfileMetaNanni divide l'indice Bowtie 2 di vJan25 in 6 parti per tassonomia, allinea le read su una parte alla volta e ricalcola il MAPQ di Bowtie 2 sul risultato unito; poi MetaPhlAn 4.3, invariato, legge l'allineamento con `--input_type mapout`. Su un campione di prova il profilo di specie è identico a quello standard (27 specie su 27). Il database resta vJan25: il database vJan26, uscito con MetaPhlAn 4.3, non è usato, così i profili restano confrontabili con quelli fatti prima. Nella versione 1.3 il picco di memoria di un'analisi intera è di circa 5 GB (misurato: 4,7 GB sul campione d'esempio, 5,0 GB su un salame intero), e quando la memoria libera è poca l'indice viene letto dal disco invece di essere caricato.
 
 ## Schermate
 

@@ -247,7 +247,7 @@ In `esegui`, se ENA e NCBI non rispondono il motore lo dice con l'avviso `RETE_I
 ```json
 {"motore": "0.1.0", "ram_gb": 15.6, "processori": 24, "spazio_libero_gb": 643,
  "modo_consigliato": {"metaphlan": "fette", "kraken": "completo"},
- "programmi": {"metaphlan": "4.2.4", "bowtie2": "2.5.5", "kraken2": "2.17.2", "bracken": "3.1", "fastp": "1.4.0"},
+ "programmi": {"metaphlan": "4.3", "bowtie2": "2.5.5", "kraken2": "2.17.2", "bracken": "3.1", "fastp": "1.4.0"},
  "database": [{"nome": "metaphlan_fette_vJan25_v1", "installato": true, "gb": 24.5}]}
 ```
 
@@ -376,7 +376,7 @@ In `esegui`, se ENA e NCBI non rispondono il motore lo dice con l'avviso `RETE_I
  "campioni": [{"nome": "SF3RAt7", "esito": "ok", "coppie_dopo_ospite": 1507887,
                "file": {"metaphlan": "metaphlan/SF3RAt7_profile.txt", "kraken": "kraken/SF3RAt7.bracken"}}],
  "parametri": {"metaphlan_modo": "fette", "kraken_db": "completo", "kraken_confidence": 0.0},
- "versioni": {"metaphlan": "4.2.4", "database_metaphlan": "mpa_vJan25_CHOCOPhlAnSGB_202503"},
+ "versioni": {"metaphlan": "4.3", "database_metaphlan": "mpa_vJan25_CHOCOPhlAnSGB_202503"},
  "citazioni": ["..."]}
 ```
 
