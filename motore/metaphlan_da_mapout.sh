@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# motore/metaphlan_da_mapout.sh - MetaPhlAn 4.2.4 + vJan25 da un mapout già fatto, senza l'indice Bowtie2 intero (D028).
+# motore/metaphlan_da_mapout.sh - MetaPhlAn 4.3 + vJan25 da un mapout già fatto, senza l'indice Bowtie2 intero (D028).
 # E' l'ultimo passo di metaphlan_fette.sh, da solo: serve alla diversità a profondità uguale (R1), che rifà MetaPhlAn
 # sul sottocampione delle read scritto da steps/42_alpha_equal_depth.py. Percorsi da $PMN_HOME/installazione.env.
 # Uso: metaphlan_da_mapout.sh <campione> <file.mapout> <cartella di uscita> [processori]

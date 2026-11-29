@@ -108,7 +108,7 @@ In questo campione Kraken mostra 29 taxa sopra la soglia (37 in tutto). I primi 
 
 ### Come è stata fatta l'analisi
 
-La terza scheda elenca il DNA dell'ospite tolto (maiale Sscrofa11.1 e uomo GRCh38), le coppie rimaste (60.726), le versioni (MetaPhlAn 4.2.4 con il database mpa_vJan25_CHOCOPhlAnSGB_202503 in 6 parti; Kraken 2.17.2 e Bracken 3.1 con il database k2_pluspf_20260626) e le impostazioni di Kraken (confidence 0,5, almeno 10 read per specie, soglia 0,1 %). La sezione 7 del referto aggiunge come si toglie l'ospite (Bowtie 2 very-sensitive-local, strict), il filtro dell'ospite in due fasi (Bowtie 2 very-fast, poi Bowtie 2 very-sensitive-local) e come si puliscono le read (fastp, 4:20, almeno 70 basi).
+La terza scheda elenca il DNA dell'ospite tolto (maiale Sscrofa11.1 e uomo GRCh38), le coppie rimaste (60.726), le versioni (MetaPhlAn 4.3 con il database mpa_vJan25_CHOCOPhlAnSGB_202503 in 6 parti; Kraken 2.17.2 e Bracken 3.1 con il database k2_pluspf_20260626) e le impostazioni di Kraken (confidence 0,5, almeno 10 read per specie, soglia 0,1 %). La sezione 7 del referto aggiunge come si toglie l'ospite (Bowtie 2 very-sensitive-local, strict), il filtro dell'ospite in due fasi (Bowtie 2 very-fast, poi Bowtie 2 very-sensitive-local) e come si puliscono le read (fastp, 4:20, almeno 70 basi).
 
 ![Risultati, come è stata fatta l'analisi](guida_esempio/it/07_risultati_come.png)
 

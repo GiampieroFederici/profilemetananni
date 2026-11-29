@@ -1,6 +1,7 @@
 """Database di MetaPhlAn ridotto ai clade del campione (F3, N1; di serie in metaphlan_mapout.py dal 5/11).
 
-Perché il profilo resta identico (codice di MetaPhlAn 4.2.4, metaphlan.py, --input_type mapout, opzioni predefinite):
+Perché il profilo resta identico (codice di MetaPhlAn 4.2.4, metaphlan.py, --input_type mapout, opzioni predefinite;
+nella 4.3 queste funzioni non cambiano per vJan25: la sola novità è un quantile a parte per i clade "EGB", che vJan25 non ha):
 - TaxTree.add_tree_nodes costruisce l'albero da database["taxonomy"], che qui resta intero.
 - TaxTree.add_tree_markers mette ogni marcatore nel suo clade con 0 read; add_reads_to_tree conta le read del mapout
   e salta i marcatori che il database non ha.

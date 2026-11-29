@@ -559,4 +559,4 @@ https://conda.anaconda.org/conda-forge/linux-64/r-caret-7.0_1-r45h54b55ab_0.cond
 https://conda.anaconda.org/conda-forge/noarch/r-modelr-0.1.11-r45hc72bb7e_3.conda#ccf256de65292fe168b77dc766e0825b
 https://conda.anaconda.org/conda-forge/noarch/r-tidyverse-2.0.0-r45h785f33e_3.conda#6a2cafa0926645b487c39e1c397ec813
 https://conda.anaconda.org/conda-forge/noarch/r-essentials-4.5-r45hd8ed1ab_2006.conda#4aaf81649e5a1ca082215162c5edb55a
-https://conda.anaconda.org/bioconda/noarch/metaphlan-4.2.4-pyhdfd78af_0.conda#6076cbfabe55fe3a608cbbc1b9c90226
+https://conda.anaconda.org/bioconda/noarch/metaphlan-4.3-pyhdfd78af_0.conda#f11774cc010c97548c5bb072e0a185d6

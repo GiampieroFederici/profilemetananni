@@ -46,7 +46,7 @@ CODICE_USCITA = {"CONFIG_NON_VALIDA": 1, "READ_NON_TROVATE": 1, "GIA_IN_CORSO": 
 INFO = {
     "motore": "0.1.0", "finto": True, "ram_gb": 15.6, "processori": 8, "spazio_libero_gb": 643,
     "modo_consigliato": {"metaphlan": "fette", "kraken": "completo"},
-    "programmi": {"metaphlan": "4.2.4", "bowtie2": "2.5.5", "kraken2": "2.17.2", "bracken": "3.1", "fastp": "1.4.0"},
+    "programmi": {"metaphlan": "4.3","bowtie2": "2.5.5", "kraken2": "2.17.2", "bracken": "3.1", "fastp": "1.4.0"},
     "database": [
         {"nome": "metaphlan_fette_vJan25_v1", "installato": True, "gb": 24.5},
         {"nome": "kraken_pluspf_20260626", "installato": True, "gb": 118.6},

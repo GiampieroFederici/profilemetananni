@@ -1,7 +1,7 @@
-"""MetaPhlAn 4.2.4 da mapout senza l'indice Bowtie2 intero (D028).
+"""MetaPhlAn 4.3 da mapout senza l'indice Bowtie2 intero (D028; scritto per la 4.2.4, riprovato con la 4.3 il 29/11/2026).
 
 MetaPhlAn si ferma se nella cartella del database non trova i 6 file .bt2l dell'indice intero (34 GB),
-anche con --input_type mapout, dove Bowtie2 non si usa (utils/database_controller.py:197-230, check_database).
+anche con --input_type mapout, dove Bowtie2 non si usa (utils/database_controller.py, check_database).
 Con le fette (D026) l'utente ha solo il .pkl: qui si sostituisce quel solo controllo con
 "il .pkl c'e' e si legge" (stessa lettura dell'originale, riga 210-211) e si chiama lo stesso main() di MetaPhlAn.
 I file di MetaPhlAn non si modificano.
