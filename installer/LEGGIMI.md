@@ -166,7 +166,7 @@ bash installer/installa_motore.sh
 
 ## Fonti dei dati e dei programmi
 
-- Archivi Kraken2/Bracken PlusPF e PlusPF-8 del 26/06/2026: indici pubblici di Ben Langmead (`genome-idx.s3.amazonaws.com/kraken`), MD5 ufficiali.
+- Archivi Kraken2/Bracken PlusPF e PlusPF-8 (`k2_pluspf_20260626` e `k2_pluspf_08gb_20260626`): indici pubblici di Ben Langmead (`genome-idx.s3.amazonaws.com/kraken`), MD5 ufficiali.
 - Catalogo `.pkl` di MetaPhlAn `mpa_vJan25_CHOCOPhlAnSGB_202503`: identico al file ufficiale (MD5 uguale).
 - Le 6 fette sono **un derivato** dell'indice Bowtie2 di vJan25, costruite da noi (`PROVENIENZA.md` nel pacchetto).
 - Indici dell'ospite costruiti con Bowtie2 dai genomi NCBI: Sscrofa11.1 (GCF_000003025.6), ARS-UCD1.2 (GCF_002263795.1), ARS-UI_Ramb_v2.0 (GCF_016772045.1), GRCh38.p14 (GCF_000001405.40).
@@ -177,7 +177,7 @@ bash installer/installa_motore.sh
 Se usi i risultati del motore, cita i programmi e i database usati (elenco completo e DOI nel `README.md`, sezione 21; verificati su PubMed):
 
 - **MetaPhlAn 4** (Blanco-Míguez et al. 2023, *Nat Biotechnol* 41(11):1633-1644) con il database `mpa_vJan25_CHOCOPhlAnSGB_202503`. Le 6 fette sono un nostro derivato del suo indice: dichiaralo.
-- **Kraken2** (Wood et al. 2019, *Genome Biol*) e **Bracken** (Lu et al. 2017, *PeerJ Comput Sci*), con gli indici PlusPF/PlusPF-8 del 26/06/2026 di Ben Langmead.
+- **Kraken2** (Wood et al. 2019, *Genome Biol*) e **Bracken** (Lu et al. 2017, *PeerJ Comput Sci*), con gli indici PlusPF/PlusPF-8 (`k2_pluspf_20260626` e `k2_pluspf_08gb_20260626`) di Ben Langmead.
 - **Bowtie 2** (Langmead & Salzberg 2012, *Nat Methods* 9(4):357-359), **fastp** (Chen et al. 2018; Chen 2023), **SAMtools** (Danecek et al. 2021).
 - **Bioconda** (Grüning et al. 2018, *Nat Methods* 15(7):475-476) per l'installazione dei programmi.
 - Il genoma dell'ospite usato: maiale (Warr et al. 2020), bovino (Rosen et al. 2020), pecora (Davenport et al. 2022), uomo (Schneider et al. 2017).
