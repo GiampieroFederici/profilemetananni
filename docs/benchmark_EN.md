@@ -52,7 +52,7 @@ The versions are pinned in the lock files of the commit, in [`installer/lock/`](
 | MetaPhlAn markers | `mpa_vJan25_CHOCOPhlAnSGB_202503` | both experiments |
 | MetaPhlAn index as one file | conventional workflow only | experiment A |
 | MetaPhlAn index in six parts | ProfileMetaNanni | experiments A and B |
-| Kraken 2 database | full PlusPF of 26 June 2026 (`k2_pluspf_20260626`, archive MD5 `0e77cb8d6de14e083727555b6097d319`) | both experiments |
+| Kraken 2 database | full PlusPF (`k2_pluspf_20260626`, archive MD5 `0e77cb8d6de14e083727555b6097d319`) | both experiments |
 | Bracken | species level, 150 nt distribution, at least 10 reads; Kraken 2 confidence 0.5 | both experiments |
 | Host references | pig Sscrofa11.1 (GCF_000003025.6) for salami; cattle ARS-UCD1.2 (GCF_002263795.1) for kefir; human GRCh38.p14 (GCF_000001405.40) for all inputs. The control was filtered against the human reference only | both experiments |
 

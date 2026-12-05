@@ -52,7 +52,7 @@ Le versioni sono fissate nei file di blocco del commit, in [`installer/lock/`](.
 | Marcatori di MetaPhlAn | `mpa_vJan25_CHOCOPhlAnSGB_202503` | tutti e due gli esperimenti |
 | Indice di MetaPhlAn in un solo file | solo la procedura classica | esperimento A |
 | Indice di MetaPhlAn in sei parti | ProfileMetaNanni | esperimenti A e B |
-| Database di Kraken 2 | PlusPF completo del 26 giugno 2026 (`k2_pluspf_20260626`, MD5 dell'archivio `0e77cb8d6de14e083727555b6097d319`) | tutti e due gli esperimenti |
+| Database di Kraken 2 | PlusPF completo (`k2_pluspf_20260626`, MD5 dell'archivio `0e77cb8d6de14e083727555b6097d319`) | tutti e due gli esperimenti |
 | Bracken | livello di specie, distribuzione a 150 nt, almeno 10 read; confidence di Kraken 2 a 0,5 | tutti e due gli esperimenti |
 | Riferimenti dell'ospite | maiale Sscrofa11.1 (GCF_000003025.6) per il salame; bovino ARS-UCD1.2 (GCF_002263795.1) per il kefir; uomo GRCh38.p14 (GCF_000001405.40) per tutti i campioni. Il controllo è stato filtrato solo contro l'uomo | tutti e due gli esperimenti |
 
