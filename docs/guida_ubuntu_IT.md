@@ -9,7 +9,7 @@ Versione inglese: [guida_ubuntu_EN.md](guida_ubuntu_EN.md).
 | | |
 |---|---|
 | Sistema | Ubuntu 24.04 o 26.04, processore x86_64 (64 bit). La 24.04 è stata provata su un Ubuntu pulito dentro una macchina virtuale, la 26.04 su un PC fisico (desktop LXQt su X11, sistema in italiano) |
-| Memoria | 8 GB o più. Lo script si ferma prima di scaricare se memoria e swap insieme sono meno di 4,75 GB |
+| Memoria | Lo script si ferma prima di scaricare se memoria e swap insieme sono meno di 4,75 GB. Provato con 8, 6 e 4 GB assegnati a Linux in una macchina virtuale e su un portatile fisico con 15,3 GB (sezione 8). Un PC con 8 GB di RAM fisica non è ancora stato provato: vedi [che cosa è stato provato](benchmark_IT.md) |
 | Disco | circa 180 GB liberi su un disco interno, nella tua cartella personale. Se hai molto più spazio libero, lo script tiene i pezzi scaricati fino al controllo, e lo dice prima di partire: sul PC fisico di prova, con 416 GB liberi, ha annunciato fino a circa 257 GB occupati durante lo scarico. Poi cancella i pezzi: alla fine restano occupati circa 170 GB |
 | Rete | per scaricare circa 130 GB di database. Misurato: 3 h 23 min con una linea da circa 10 MB/s, 5 h 56 min con una linea da circa 6 MB/s |
 
@@ -106,7 +106,7 @@ I tuoi progetti restano in Documenti, nella cartella `ProfileMetaNanni`: cancell
 
 ## 8. Tempi e memoria misurati
 
-Misure del 10/11/2026 con la versione 1.3.0, su Ubuntu 24.04 in una macchina virtuale con 4 processori, 8 GB di memoria e 2 GB di swap, disco SSD. Il campione intero è la corsa pubblica SRR4875279 (3,24 milioni di coppie di read di un salame).
+Misure del 10/11/2026 con la versione 1.3.0, su Ubuntu 24.04 in una macchina virtuale (WSL2 su un portatile con 32 GiB di RAM fisica) limitata a 4 processori, 8 GB di memoria e 2 GB di swap, disco SSD NVMe. Il campione intero è la corsa pubblica SRR4875279 (3,24 milioni di coppie di read di un salame).
 
 | Che cosa | Tempo | Memoria usata, massimo |
 |---|---|---|
@@ -117,11 +117,11 @@ Misure del 10/11/2026 con la versione 1.3.0, su Ubuntu 24.04 in una macchina vir
 | Analisi del campione d'esempio (200.000 coppie) | 3 min 10 s | 4,7 GB |
 | La stessa analisi lanciata dall'app | 3 min 20 s | 4,7 GB |
 | Analisi del campione intero, dal codice della corsa al referto | 24 min | 5,0 GB |
-| Lo stesso campione con 6 GB di memoria, senza swap | 26 min | 4,9 GB |
-| Lo stesso campione con 4 GB di memoria e 1 GB di swap | 29 min 30 s | swap usato al 90 % |
+| Lo stesso campione con 6 GB di memoria assegnati, senza swap | 26 min | 4,9 GB |
+| Lo stesso campione con 4 GB di memoria assegnati e 1 GB di swap | 29 min 30 s | swap usato al 90 % |
 | Comunità senza ospite (corsa pubblica ERR2984773, 7,9 milioni di coppie) | 2 h 34 min | 4,9 GB |
 
-Il tempo dell'installazione è quasi tutto scarico e dipende dalla linea. Durante lo scarico il computer resta libero per altri lavori. Con 4 GB di memoria l'analisi finisce e dà gli stessi risultati, ma con poco margine: meglio 8 GB. Il tempo di Kraken cresce con le read che restano dopo aver tolto l'ospite: 7 minuti nel salame intero, 99 minuti nella comunità senza ospite.
+Il tempo dell'installazione è quasi tutto scarico e dipende dalla linea. Durante lo scarico il computer resta libero per altri lavori. Con 4 GB di memoria assegnati l'analisi finisce e dà gli stessi risultati, ma con poco margine. Il tempo di Kraken cresce con le read che restano dopo aver tolto l'ospite: 7 minuti nel salame intero, 99 minuti nella comunità senza ospite.
 
 Misure del 12/11/2026 con la versione 1.3.0, su un portatile fisico con Ubuntu 26.04 (desktop LXQt su X11, sistema in italiano): processore Intel Core i7-1165G7 (4 core, 8 thread), 15,3 GB di memoria, 0,5 GB di swap, disco NVMe.
 
