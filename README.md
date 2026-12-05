@@ -102,7 +102,8 @@ Measured in WSL2 limited to 4 processors, 8 GB of memory and 2 GB of swap, on a 
 
 <p align="center">
   <img src="docs/vetrina/profilemetananni_video_en.gif" alt="ProfileMetaNanni 1.3 in 51 seconds" width="720"><br>
-  <i>Version 1.3 in 51 seconds. <a href="docs/vetrina/profilemetananni_video_en.mp4">Video MP4</a> (12 MB, to download).</i>
+  <i>Version 1.3 in 51 seconds. <a href="docs/vetrina/profilemetananni_video_en.mp4">Video MP4</a> (12 MB, to download).</i><br>
+  <i>The video uses earlier wording about memory. See the <a href="docs/benchmark_EN.md">benchmark documentation</a> for the tested configurations.</i>
 </p>
 
 ## How to install
@@ -277,7 +278,8 @@ MIT (see `LICENSE`).
 
 <p align="center">
   <img src="docs/vetrina/profilemetananni_video_en.gif" alt="ProfileMetaNanni 1.3 in 51 secondi" width="720"><br>
-  <i>La versione 1.3 in 51 secondi (in inglese). <a href="docs/vetrina/profilemetananni_video_en.mp4">Video MP4</a> (12 MB, da scaricare).</i>
+  <i>La versione 1.3 in 51 secondi (in inglese). <a href="docs/vetrina/profilemetananni_video_en.mp4">Video MP4</a> (12 MB, da scaricare).</i><br>
+  <i>Il video usa la formulazione precedente sulla memoria. Le configurazioni verificate sono riportate nella <a href="docs/benchmark_IT.md">pagina del benchmark</a>.</i>
 </p>
 
 ## Come si installa
