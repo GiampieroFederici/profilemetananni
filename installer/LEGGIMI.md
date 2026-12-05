@@ -54,7 +54,7 @@ tecnico in `%LOCALAPPDATA%\profilemetananni\`, accanto a `installazione_windows.
 
 ## Per chi sviluppa
 
-> Stato (30/10/2026, v1.1): scarico a pezzi provato con lo specchio locale "difficile" (`tests/specchio_server.py`,
+> Stato: scarico a pezzi provato con lo specchio locale "difficile" (`tests/specchio_server.py`,
 > `tests/test_scarico_pezzi.py`); la prova da zero sulla VM Windows 11 è quella di v1.1 (`VERIFICHE_v1.1.md`).
 > I pacchetti di profilemetananni (fette, `.pkl`, indici dell'ospite, mini-campione, database ridotto di MetaPhlAn: 72 file, 42,1 GB) si scaricano dalla
 > Release `database-v1` di GitHub, con i nomi piatti: `/` diventa `__` (`fette_vJan25_v1/idx3/fetta3.1.bt2` si chiama
@@ -95,7 +95,7 @@ bash installer/installa_motore.sh
 ### Come scarica (v1.1, D165, D166)
 
 - **A pezzi**: i file della sorgente `kraken` (S3: velocità limitata per connessione, 0,17 MB/s con una connessione e
-  1,42 MB/s con otto, prova del 29/10) si dividono in pezzi (almeno 8 per connessione, al massimo 128 MiB) chiesti con
+  1,42 MB/s con otto, misurato) si dividono in pezzi (almeno 8 per connessione, al massimo 128 MiB) chiesti con
   richieste HTTP Range, `N` connessioni insieme, un file `<nome>.pezzo.<i>` per pezzo e l'elenco dei pezzi in
   `<nome>.pezzi` (resta per la ripresa). Ogni pezzo riprende dal byte dove era arrivato; nuovi tentativi con attesa
   crescente (5, 10, 20, 40, 60 s, fino a 30 tentativi). Il `<file>.parziale` di una 1.0 interrotta diventa il primo pezzo.
@@ -116,16 +116,16 @@ bash installer/installa_motore.sh
 - **Stima e avanzamento** (B1): prima di partire ogni sorgente si misura da sola (6 s) e poi tutte insieme (10 s), come
   si scaricherà davvero (16 pezzi di Kraken, i primi 4 file pmn). Il tempo viene da una simulazione: le sorgenti vanno
   alla velocità misurata insieme; quando una finisce, la sua banda passa alle altre, ma nessuna supera la sua velocità
-  da sola. Così la stima va bene sia se il limite è la linea del PC (VM del 30/10: GitHub da 1,1 a 7 MB/s finito
-  Kraken) sia se è ogni connessione (PC del 29/10: S3 0,17 MB/s per connessione). Durante lo scarico lo stesso calcolo,
+  da sola. Così la stima va bene sia se il limite è la linea del PC (misurato su una macchina virtuale: GitHub da 1,1 a 7 MB/s finito
+  Kraken) sia se è ogni connessione (misurato su un PC fisico: S3 0,17 MB/s per connessione). Durante lo scarico lo stesso calcolo,
   con la velocità media degli ultimi ~60 s per sorgente, ricalcola `eta_s` ogni 15 s.
 - **Niente processi orfani**: all'uscita (fine, errore, annulla, segnale) si fermano code, curl e tar. Se nessuno legge
   più gli eventi (finestra di Windows chiusa a forza) il motore se ne accorge al primo evento (entro 15 s) e si ferma.
 
 ### Parte Windows (`windows/installa_pmn.ps1`)
 
-- Fase 1: attiva WSL (permesso di Windows), riavvio e ripresa da sola: voce RunOnce e, come seconda via (A0, VM del
-  30/10: RunOnce ha lanciato conhost all'accesso ma PowerShell non è partito), un'attività pianificata "all'accesso"
+- Fase 1: attiva WSL (permesso di Windows), riavvio e ripresa da sola: voce RunOnce e, come seconda via (A0, su una macchina
+  virtuale RunOnce ha lanciato conhost all'accesso ma PowerShell non è partito), un'attività pianificata "all'accesso"
   di questo utente con 2 minuti di ritardo (`profilemetananni - continua installazione`, senza amministratore), tolta
   a fine installazione, dopo un No o dopo Interrompi. Se partono tutte e due, la seconda copia trova l'installazione
   aperta (lucchetto `Local\profilemetananni_installa`) ed esce.
@@ -174,7 +174,7 @@ bash installer/installa_motore.sh
 
 ## Come citare
 
-Se usi i risultati del motore, cita i programmi e i database usati (elenco completo e DOI nel `README.md`, sezione 21; verificati su PubMed il 15/10/2026):
+Se usi i risultati del motore, cita i programmi e i database usati (elenco completo e DOI nel `README.md`, sezione 21; verificati su PubMed):
 
 - **MetaPhlAn 4** (Blanco-Míguez et al. 2023, *Nat Biotechnol* 41(11):1633-1644) con il database `mpa_vJan25_CHOCOPhlAnSGB_202503`. Le 6 fette sono un nostro derivato del suo indice: dichiaralo.
 - **Kraken2** (Wood et al. 2019, *Genome Biol*) e **Bracken** (Lu et al. 2017, *PeerJ Comput Sci*), con gli indici PlusPF/PlusPF-8 del 26/06/2026 di Ben Langmead.

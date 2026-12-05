@@ -1,6 +1,6 @@
 # Benchmark di ProfileMetaNanni 1.3.0: che cosa è stato provato
 
-Questa pagina dice che cosa è stato provato nel benchmark della versione 1.3.0, con quali versioni e dati, e da dove viene ogni tabella. Il benchmark è descritto in una nota tecnica (Technical Note) inviata a una rivista. Le prove precedenti sono in fondo, come prove distinte.
+Questa pagina dice che cosa è stato provato nel benchmark della versione 1.3.0, con quali versioni e dati, e da dove viene ogni tabella. Il benchmark è descritto in una nota tecnica (Technical Note) inviata a una rivista. Le prove di altre versioni della 1.3.0 sono in fondo, come prove distinte.
 
 English version: [benchmark_EN.md](benchmark_EN.md).
 
@@ -21,7 +21,7 @@ MetaPhlAn e Kraken 2 con Bracken sono due metodi con riferimenti e denominatori 
 
 | Che cosa | Valore |
 |---|---|
-| Versione | 1.3.0, costruita il 29 novembre 2026 |
+| Versione | 1.3.0, con MetaPhlAn 4.3 e il passo dell'ospite in due fasi |
 | Commit | `4919b2e65134921787332e0bdb28bb771148d2de` |
 | Tag | `v1.3.0`, sullo stesso commit |
 | Sorgente a quel commit | <https://github.com/GiampieroFederici/profilemetananni/tree/4919b2e65134921787332e0bdb28bb771148d2de> |
@@ -140,15 +140,15 @@ Lo spazio su disco è un requisito separato dalla memoria.
 | Database dopo l'estrazione | 169,3 GB | somma di [`installer/catalogo.tsv`](../installer/catalogo.tsv) |
 | Spazio libero che chiede l'installatore | circa 180 GB | [README](../README.md#requisiti) |
 
-## 9. Prove precedenti con 8 GB assegnati (prove distinte)
+## 9. Prove di altre versioni della 1.3.0 (prove distinte)
 
-Queste prove sono state fatte prima del benchmark, con versioni precedenti della 1.3.0. Quelle versioni usavano MetaPhlAn 4.2.4 e toglievano le read dell'ospite in un solo passaggio. Non sono la configurazione del benchmark e sono riportate a parte.
+Queste prove hanno usato altre versioni della 1.3.0, con MetaPhlAn 4.2.4 e il passo dell'ospite a un solo passaggio. Non sono la configurazione del benchmark e sono riportate a parte.
 
 | Prova | Configurazione | Versione | Parti del programma coperte | Esito |
 |---|---|---|---|---|
-| Ubuntu in macchina virtuale, 10 novembre 2026 | Ubuntu 24.04 in WSL2, sullo stesso portatile (32 GiB di RAM fisica). Tutta la macchina virtuale WSL2 era limitata a 4 processori e 8 GB di memoria con 2 GB di swap; poi 6 GB senza swap; poi 4 GB con 1 GB di swap | commit `3d0aad5` e `3122362` | installatore per Ubuntu da zero, motore, app. Tutti i passi dell'analisi, con il database completo di Kraken 2 | Salame intero SRR4875279 completato nelle tre impostazioni (24 min, 26 min, 29 min 30 s con lo scarico delle read). I 13 file in uscita erano identici al byte a quelli della versione 1.2. Controllo ERR2984773 completato con 8 GB e 2 GB di swap (2 h 34 min) |
-| Windows in macchina virtuale, 10 e 11 novembre 2026 | macchina virtuale con Windows 11 pulito sullo stesso portatile, 8.192 MB di memoria fissa, 4 processori, virtualizzazione annidata. Linux dentro la WSL riceveva 4.010.548 kB di memoria e 1 GB di swap | zip dal commit `a8143cb` | installatore per Windows con lo scarico vero, prova finale, app. Tutti i passi dell'analisi, con il database completo di Kraken 2 | Installazione VERDE in 3 h 28 min. Salame intero SRR4875279 dall'app in 59 min 8 s. 13 file in uscita identici al byte al riferimento. Nessun processo chiuso dal kernel. Swap usato fino al 75 % |
-| Portatile fisico con Ubuntu, 12 novembre 2026 | Ubuntu 26.04, Intel Core i7-1165G7, 15,3 GB di memoria, 0,5 GB di swap, disco NVMe | versione 1.3.0, versione precedente | installatore per Ubuntu con lo scarico vero, prova finale, app, analisi del campione d'esempio (200.000 coppie) | Installazione completata. Analisi dell'esempio dall'app in 3 min 50 s, memoria usata fino a 5,6 GB |
+| Ubuntu in macchina virtuale | Ubuntu 24.04 in WSL2, sullo stesso portatile (32 GiB di RAM fisica). Tutta la macchina virtuale WSL2 era limitata a 4 processori e 8 GB di memoria con 2 GB di swap; poi 6 GB senza swap; poi 4 GB con 1 GB di swap | commit `3d0aad5` e `3122362` | installatore per Ubuntu da zero, motore, app. Tutti i passi dell'analisi, con il database completo di Kraken 2 | Salame intero SRR4875279 completato nelle tre impostazioni (24 min, 26 min, 29 min 30 s con lo scarico delle read). I 13 file in uscita erano identici al byte a quelli della versione 1.2. Controllo ERR2984773 completato con 8 GB e 2 GB di swap (2 h 34 min) |
+| Windows in macchina virtuale | macchina virtuale con Windows 11 pulito sullo stesso portatile, 8.192 MB di memoria fissa, 4 processori, virtualizzazione annidata. Linux dentro la WSL riceveva 4.010.548 kB di memoria e 1 GB di swap | zip dal commit `a8143cb` | installatore per Windows con lo scarico vero, prova finale, app. Tutti i passi dell'analisi, con il database completo di Kraken 2 | Installazione VERDE in 3 h 28 min. Salame intero SRR4875279 dall'app in 59 min 8 s. 13 file in uscita identici al byte al riferimento. Nessun processo chiuso dal kernel. Swap usato fino al 75 % |
+| Portatile fisico con Ubuntu | Ubuntu 26.04, Intel Core i7-1165G7, 15,3 GB di memoria, 0,5 GB di swap, disco NVMe | versione 1.3.0, con MetaPhlAn 4.2.4 e il passo dell'ospite a un solo passaggio | installatore per Ubuntu con lo scarico vero, prova finale, app, analisi del campione d'esempio (200.000 coppie) | Installazione completata. Analisi dell'esempio dall'app in 3 min 50 s, memoria usata fino a 5,6 GB |
 
 In queste prove la macchina virtuale aveva 8 GB assegnati, ma il computer sotto aveva 32 GiB di RAM fisica. Non sono prove di un PC con 8 GB di RAM fisica.
 

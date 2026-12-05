@@ -106,7 +106,7 @@ I tuoi progetti restano in Documenti, nella cartella `ProfileMetaNanni`: cancell
 
 ## 8. Tempi e memoria misurati
 
-Misure del 10/11/2026 con la versione 1.3.0, su Ubuntu 24.04 in una macchina virtuale (WSL2 su un portatile con 32 GiB di RAM fisica) limitata a 4 processori, 8 GB di memoria e 2 GB di swap, disco SSD NVMe. Il campione intero è la corsa pubblica SRR4875279 (3,24 milioni di coppie di read di un salame).
+Misure con la versione 1.3.0 (con MetaPhlAn 4.2.4 e il passo dell'ospite a un solo passaggio), su Ubuntu 24.04 in una macchina virtuale (WSL2 su un portatile con 32 GiB di RAM fisica) limitata a 4 processori, 8 GB di memoria e 2 GB di swap, disco SSD NVMe. Il campione intero è la corsa pubblica SRR4875279 (3,24 milioni di coppie di read di un salame).
 
 | Che cosa | Tempo | Memoria usata, massimo |
 |---|---|---|
@@ -123,7 +123,7 @@ Misure del 10/11/2026 con la versione 1.3.0, su Ubuntu 24.04 in una macchina vir
 
 Il tempo dell'installazione è quasi tutto scarico e dipende dalla linea. Durante lo scarico il computer resta libero per altri lavori. Con 4 GB di memoria assegnati l'analisi finisce e dà gli stessi risultati, ma con poco margine. Il tempo di Kraken cresce con le read che restano dopo aver tolto l'ospite: 7 minuti nel salame intero, 99 minuti nella comunità senza ospite.
 
-Misure del 12/11/2026 con la versione 1.3.0, su un portatile fisico con Ubuntu 26.04 (desktop LXQt su X11, sistema in italiano): processore Intel Core i7-1165G7 (4 core, 8 thread), 15,3 GB di memoria, 0,5 GB di swap, disco NVMe.
+Misure con la stessa versione 1.3.0, su un portatile fisico con Ubuntu 26.04 (desktop LXQt su X11, sistema in italiano): processore Intel Core i7-1165G7 (4 core, 8 thread), 15,3 GB di memoria, 0,5 GB di swap, disco NVMe.
 
 | Che cosa | Tempo | Memoria usata, massimo |
 |---|---|---|
