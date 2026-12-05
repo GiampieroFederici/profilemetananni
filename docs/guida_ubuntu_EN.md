@@ -106,7 +106,7 @@ Your projects stay in Documents, in the `ProfileMetaNanni` folder: delete it onl
 
 ## 8. Measured times and memory
 
-Measured on 10 November 2026 with version 1.3.0, on Ubuntu 24.04 in a virtual machine (WSL2 on a laptop with 32 GiB of physical RAM) limited to 4 processors, 8 GB of memory and 2 GB of swap, NVMe SSD disk. The whole sample is the public run SRR4875279 (3.24 million read pairs from a salami).
+Measured with version 1.3.0 (build with MetaPhlAn 4.2.4 and the one-pass host step), on Ubuntu 24.04 in a virtual machine (WSL2 on a laptop with 32 GiB of physical RAM) limited to 4 processors, 8 GB of memory and 2 GB of swap, NVMe SSD disk. The whole sample is the public run SRR4875279 (3.24 million read pairs from a salami).
 
 | What | Time | Memory used, maximum |
 |---|---|---|
@@ -123,7 +123,7 @@ Measured on 10 November 2026 with version 1.3.0, on Ubuntu 24.04 in a virtual ma
 
 The installation time is almost all download and depends on the line. During the download the computer stays free for other work. With 4 GB of memory assigned the analysis finishes and gives the same results, but with little margin. Kraken time grows with the reads left after host removal: 7 minutes for the whole salami, 99 minutes for the community with no host.
 
-Measured on 12 November 2026 with version 1.3.0, on a physical laptop with Ubuntu 26.04 (LXQt desktop on X11, system in Italian): Intel Core i7-1165G7 processor (4 cores, 8 threads), 15.3 GB of memory, 0.5 GB of swap, NVMe disk.
+Measured with the same build of version 1.3.0, on a physical laptop with Ubuntu 26.04 (LXQt desktop on X11, system in Italian): Intel Core i7-1165G7 processor (4 cores, 8 threads), 15.3 GB of memory, 0.5 GB of swap, NVMe disk.
 
 | What | Time | Memory used, maximum |
 |---|---|---|

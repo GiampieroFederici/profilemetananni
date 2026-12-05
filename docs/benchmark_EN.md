@@ -1,6 +1,6 @@
 # Benchmark of ProfileMetaNanni 1.3.0: what was tested
 
-This page says what was tested in the benchmark of version 1.3.0, with which versions and data, and where each table comes from. The benchmark is described in a Technical Note submitted to a journal. The earlier tests are listed at the end as separate evidence.
+This page says what was tested in the benchmark of version 1.3.0, with which versions and data, and where each table comes from. The benchmark is described in a Technical Note submitted to a journal. The tests of other builds of version 1.3.0 are listed at the end as separate evidence.
 
 Italian version: [benchmark_IT.md](benchmark_IT.md).
 
@@ -21,7 +21,7 @@ MetaPhlAn and Kraken 2 with Bracken are two methods with different references an
 
 | What | Value |
 |---|---|
-| Version | 1.3.0, build of 29 November 2026 |
+| Version | 1.3.0, build with MetaPhlAn 4.3 and the two-phase host step |
 | Commit | `4919b2e65134921787332e0bdb28bb771148d2de` |
 | Tag | `v1.3.0`, on the same commit |
 | Source at that commit | <https://github.com/GiampieroFederici/profilemetananni/tree/4919b2e65134921787332e0bdb28bb771148d2de> |
@@ -140,15 +140,15 @@ Disk space is a separate requirement from memory.
 | Databases once extracted | 169.3 GB | sum of [`installer/catalogo.tsv`](../installer/catalogo.tsv) |
 | Free space the installer asks for | about 180 GB | [README](../README.md#requirements) |
 
-## 9. Earlier tests with 8 GB assigned (separate evidence)
+## 9. Tests of other builds of version 1.3.0 (separate evidence)
 
-These tests were made before the benchmark, with earlier builds of version 1.3.0. Those builds used MetaPhlAn 4.2.4 and removed host reads in one pass. They are not the configuration of the benchmark and are reported apart.
+These tests used other builds of version 1.3.0, with MetaPhlAn 4.2.4 and the one-pass host step. They are not the configuration of the benchmark and are reported apart.
 
 | Test | Configuration | Build | Parts of the program covered | Outcome |
 |---|---|---|---|---|
-| Ubuntu in a virtual machine, 10 November 2026 | Ubuntu 24.04 in WSL2, on the same laptop (32 GiB of physical RAM). The whole WSL2 virtual machine was limited to 4 processors and 8 GB of memory with 2 GB of swap; then 6 GB with no swap; then 4 GB with 1 GB of swap | commits `3d0aad5` and `3122362` | Ubuntu installer from scratch, engine, app. All the steps of the analysis, with the full Kraken 2 database | Whole salami sample SRR4875279 completed in the three settings (24 min, 26 min, 29 min 30 s with the download of the reads). The 13 output files were byte-identical to those of version 1.2. Control ERR2984773 completed with 8 GB and 2 GB of swap (2 h 34 min) |
-| Windows in a virtual machine, 10 and 11 November 2026 | clean Windows 11 virtual machine on the same laptop, 8,192 MB of fixed memory, 4 processors, nested virtualisation. Linux inside WSL received 4,010,548 kB of memory and 1 GB of swap | zip from commit `a8143cb` | Windows installer with the real download, final test, app. All the steps of the analysis, with the full Kraken 2 database | Installation GREEN in 3 h 28 min. Whole salami sample SRR4875279 from the app in 59 min 8 s. 13 output files byte-identical to the reference. No process closed by the kernel. Swap used up to 75 % |
-| Physical laptop with Ubuntu, 12 November 2026 | Ubuntu 26.04, Intel Core i7-1165G7, 15.3 GB of memory, 0.5 GB of swap, NVMe disk | version 1.3.0, earlier build | Ubuntu installer with the real download, final test, app, analysis of the example sample (200,000 pairs) | Installation completed. Example analysis from the app in 3 min 50 s, memory used up to 5.6 GB |
+| Ubuntu in a virtual machine | Ubuntu 24.04 in WSL2, on the same laptop (32 GiB of physical RAM). The whole WSL2 virtual machine was limited to 4 processors and 8 GB of memory with 2 GB of swap; then 6 GB with no swap; then 4 GB with 1 GB of swap | commits `3d0aad5` and `3122362` | Ubuntu installer from scratch, engine, app. All the steps of the analysis, with the full Kraken 2 database | Whole salami sample SRR4875279 completed in the three settings (24 min, 26 min, 29 min 30 s with the download of the reads). The 13 output files were byte-identical to those of version 1.2. Control ERR2984773 completed with 8 GB and 2 GB of swap (2 h 34 min) |
+| Windows in a virtual machine | clean Windows 11 virtual machine on the same laptop, 8,192 MB of fixed memory, 4 processors, nested virtualisation. Linux inside WSL received 4,010,548 kB of memory and 1 GB of swap | zip from commit `a8143cb` | Windows installer with the real download, final test, app. All the steps of the analysis, with the full Kraken 2 database | Installation GREEN in 3 h 28 min. Whole salami sample SRR4875279 from the app in 59 min 8 s. 13 output files byte-identical to the reference. No process closed by the kernel. Swap used up to 75 % |
+| Physical laptop with Ubuntu | Ubuntu 26.04, Intel Core i7-1165G7, 15.3 GB of memory, 0.5 GB of swap, NVMe disk | version 1.3.0, build with MetaPhlAn 4.2.4 and the one-pass host step | Ubuntu installer with the real download, final test, app, analysis of the example sample (200,000 pairs) | Installation completed. Example analysis from the app in 3 min 50 s, memory used up to 5.6 GB |
 
 In these tests the virtual machine had 8 GB assigned, but the computer under it had 32 GiB of physical RAM. They are not tests of a PC with 8 GB of physical RAM.
 
