@@ -36,10 +36,14 @@ quello che è già arrivato e controllato. Se un file arriva rovinato, l'install
 succede ancora, il messaggio indica il file da mandarci. Se il computer si spegne durante lo scarico, al prossimo
 accesso l'installazione riparte da sola.
 
-**Memoria.** Serve un PC con almeno **8 GB** di memoria. Su Windows l'installatore controlla che il PC ne mostri
-almeno 7,9: con 8 GB Linux ne riceve circa 4 più 1 di swap, e un'analisi usa fino al 75 % dello swap (misurato).
-Con 16 GB c'è più margine per tenere aperti altri programmi.
-Con meno l'installatore si ferma subito, prima di installare o scaricare qualsiasi cosa, e lo dice.
+**Memoria.** Su Windows l'installatore controlla che il PC mostri almeno **7,9 GB** di memoria. Con meno si ferma
+subito, prima di installare o scaricare qualsiasi cosa, e lo dice. La soglia viene da una prova in una macchina
+virtuale Windows 11 con 8 GB assegnati: lì Linux ne riceve circa 4 più 1 di swap, e un'analisi usa fino al 75 % dello
+swap (misurato). Un PC con 8 GB di RAM fisica non è ancora stato provato.
+Nel benchmark riportato, ProfileMetaNanni ha completato tutte e due le procedure di profilazione tassonomica per due
+campioni di salame e un campione di kefir su un portatile con Windows 11, 32 GiB di RAM fisica e un SSD NVMe. Il
+gruppo di processi Linux in WSL2 era limitato a 8 GiB, con lo swap disattivato.
+Dettagli: [`docs/benchmark_IT.md`](../docs/benchmark_IT.md).
 
 **Se l'installatore ti chiede di mandarci un file**, il percorso che vedi si apre da Windows (una copia del registro
 tecnico in `%LOCALAPPDATA%\profilemetananni\`, accanto a `installazione_windows.log`).

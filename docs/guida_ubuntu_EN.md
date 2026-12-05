@@ -9,7 +9,7 @@ Italian version: [guida_ubuntu_IT.md](guida_ubuntu_IT.md).
 | | |
 |---|---|
 | System | Ubuntu 24.04 or 26.04, x86_64 processor (64 bit). Version 24.04 was tested on a clean Ubuntu inside a virtual machine, version 26.04 on a physical PC (LXQt desktop on X11, system in Italian) |
-| Memory | 8 GB or more. The script stops before downloading if memory and swap together are less than 4.75 GB |
+| Memory | The script stops before downloading if memory and swap together are less than 4.75 GB. Tested with 8, 6 and 4 GB assigned to Linux in a virtual machine and on a physical laptop with 15.3 GB (section 8). A PC with 8 GB of physical RAM is not tested yet: see [what was tested](benchmark_EN.md) |
 | Disk | about 180 GB free on an internal disk, in your home folder. If you have much more free space, the script keeps the downloaded pieces until they are checked, and says so before starting: on the physical test PC, with 416 GB free, it announced up to about 257 GB in use during the download. Then it deletes the pieces: at the end about 170 GB stay in use |
 | Network | to download about 130 GB of databases. Measured: 3 h 23 min on a line at about 10 MB/s, 5 h 56 min on a line at about 6 MB/s |
 
@@ -106,7 +106,7 @@ Your projects stay in Documents, in the `ProfileMetaNanni` folder: delete it onl
 
 ## 8. Measured times and memory
 
-Measured on 10 November 2026 with version 1.3.0, on Ubuntu 24.04 in a virtual machine with 4 processors, 8 GB of memory and 2 GB of swap, SSD disk. The whole sample is the public run SRR4875279 (3.24 million read pairs from a salami).
+Measured on 10 November 2026 with version 1.3.0, on Ubuntu 24.04 in a virtual machine (WSL2 on a laptop with 32 GiB of physical RAM) limited to 4 processors, 8 GB of memory and 2 GB of swap, NVMe SSD disk. The whole sample is the public run SRR4875279 (3.24 million read pairs from a salami).
 
 | What | Time | Memory used, maximum |
 |---|---|---|
@@ -117,11 +117,11 @@ Measured on 10 November 2026 with version 1.3.0, on Ubuntu 24.04 in a virtual ma
 | Analysis of the example sample (200,000 pairs) | 3 min 10 s | 4.7 GB |
 | The same analysis started from the app | 3 min 20 s | 4.7 GB |
 | Analysis of the whole sample, from the run code to the report | 24 min | 5.0 GB |
-| The same sample with 6 GB of memory, no swap | 26 min | 4.9 GB |
-| The same sample with 4 GB of memory and 1 GB of swap | 29 min 30 s | swap 90 % used |
+| The same sample with 6 GB of memory assigned, no swap | 26 min | 4.9 GB |
+| The same sample with 4 GB of memory assigned and 1 GB of swap | 29 min 30 s | swap 90 % used |
 | Community with no host (public run ERR2984773, 7.9 million pairs) | 2 h 34 min | 4.9 GB |
 
-The installation time is almost all download and depends on the line. During the download the computer stays free for other work. With 4 GB of memory the analysis finishes and gives the same results, but with little margin: 8 GB is better. Kraken time grows with the reads left after host removal: 7 minutes for the whole salami, 99 minutes for the community with no host.
+The installation time is almost all download and depends on the line. During the download the computer stays free for other work. With 4 GB of memory assigned the analysis finishes and gives the same results, but with little margin. Kraken time grows with the reads left after host removal: 7 minutes for the whole salami, 99 minutes for the community with no host.
 
 Measured on 12 November 2026 with version 1.3.0, on a physical laptop with Ubuntu 26.04 (LXQt desktop on X11, system in Italian): Intel Core i7-1165G7 processor (4 cores, 8 threads), 15.3 GB of memory, 0.5 GB of swap, NVMe disk.
 
